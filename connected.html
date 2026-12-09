@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Connected to QuickBooks</title><style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:720px;margin:48px auto;padding:0 20px;color:#1f2937;line-height:1.55}
+h1{font-size:1.5rem;color:#0f2a44}h2{font-size:1.05rem;margin-top:1.6em}a{color:#0f766e}
+.box{border:2px solid #0f766e;border-radius:8px;padding:16px;margin:20px 0;background:#f0fdfa}
+textarea{width:100%;height:90px;font-family:monospace;font-size:13px}button{background:#0f766e;color:#fff;border:0;border-radius:6px;padding:10px 18px;font-size:15px;cursor:pointer}
+footer{margin-top:48px;font-size:.85rem;color:#6b7280}</style></head><body>
+<h1>Thanks, QuickBooks is connected</h1>
+<div class="box" id="ok" hidden>
+<p><strong>One last step:</strong> copy the code below and send it to Conor straight away (it expires within minutes).</p>
+<textarea id="code" readonly></textarea>
+<p><button id="copy">Copy code</button> <span id="done"></span></p>
+</div>
+<div class="box" id="err" hidden><p><strong>The connection didn't go through.</strong> Nothing was changed in QuickBooks. Please let Conor know and he'll send a new link.</p></div>
+<p>You can close this page once you've sent the code.</p>
+<script>
+// Runs only in your browser. Nothing on this page is sent or stored anywhere.
+var q = window.location.search.replace(/^\?/, '');
+var p = new URLSearchParams(q);
+if (p.get('code') && p.get('realmId') && !p.get('error')) {
+  document.getElementById('ok').hidden = false;
+  document.getElementById('code').value = q;
+} else {
+  document.getElementById('err').hidden = false;
+}
+document.getElementById('copy').onclick = function () {
+  var t = document.getElementById('code'); t.select();
+  try { navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); }
+  document.getElementById('done').textContent = 'Copied';
+};
+</script>
+<footer>Six Steps CFO Solutions · <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a> · <a href="mailto:collingswoodrovers@gmail.com">collingswoodrovers@gmail.com</a></footer>
+</body></html>
